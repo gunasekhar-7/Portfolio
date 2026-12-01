@@ -1,23 +1,42 @@
 import React, { useState } from 'react';
 import { portfolioData, Project } from '../data/portfolioData';
 import { ProjectModal } from './ProjectModal';
-import { Code2, ExternalLink, ArrowRight, Sparkles, Filter } from 'lucide-react';
+import { Code2, ArrowRight, Filter, Search, X } from 'lucide-react';
 
 export const ProjectsSection: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [searchQuery, setSearchQuery] = useState<string>('');
   const [activeProject, setActiveProject] = useState<Project | null>(null);
 
   const categories = [
     'All',
+    'Featured',
     'AI & ML',
-    'Enterprise Systems',
     'Autonomous Agents',
+    'Enterprise Systems',
     'Full-Stack & Cloud'
   ];
 
-  const filteredProjects = selectedCategory === 'All'
-    ? portfolioData.projects
-    : portfolioData.projects.filter((p) => p.category === selectedCategory);
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+
+  const filteredProjects = portfolioData.projects.filter((p) => {
+    const matchesCategory =
+      selectedCategory === 'All'
+        ? true
+        : selectedCategory === 'Featured'
+          ? Boolean(p.featured)
+          : p.category === selectedCategory;
+
+    if (!matchesCategory) return false;
+    if (!normalizedQuery) return true;
+
+    return (
+      p.title.toLowerCase().includes(normalizedQuery) ||
+      p.subtitle.toLowerCase().includes(normalizedQuery) ||
+      p.summary.toLowerCase().includes(normalizedQuery) ||
+      p.tags.some((t) => t.toLowerCase().includes(normalizedQuery))
+    );
+  });
 
   return (
     <section id="projects" className="w-full max-w-7xl mx-auto px-gutter py-24">
@@ -39,35 +58,76 @@ export const ProjectsSection: React.FC = () => {
         </p>
       </div>
 
-      {/* CATEGORY FILTER TABS */}
-      <div className="flex flex-wrap items-center gap-2 mb-10 pb-4 border-b border-border-glass">
-        <div className="flex items-center gap-1.5 text-xs font-mono text-text-muted mr-2">
-          <Filter className="w-3.5 h-3.5" />
-          <span>FILTER:</span>
-        </div>
-        {categories.map((cat) => {
-          const count = cat === 'All'
-            ? portfolioData.projects.length
-            : portfolioData.projects.filter((p) => p.category === cat).length;
-          const isActive = selectedCategory === cat;
+      {/* CATEGORY FILTER TABS & SEARCH */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-10 pb-4 border-b border-border-glass">
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-1.5 text-xs font-mono text-text-muted mr-2">
+            <Filter className="w-3.5 h-3.5" />
+            <span>FILTER:</span>
+          </div>
+          {categories.map((cat) => {
+            const count = cat === 'All'
+              ? portfolioData.projects.length
+              : cat === 'Featured'
+                ? portfolioData.projects.filter((p) => Boolean(p.featured)).length
+                : portfolioData.projects.filter((p) => p.category === cat).length;
+            const isActive = selectedCategory === cat;
 
-          return (
+            return (
+              <button
+                key={cat}
+                onClick={() => setSelectedCategory(cat)}
+                className={`px-3.5 py-2 rounded-xl font-mono text-xs uppercase tracking-wide transition-all ${
+                  isActive
+                    ? 'bg-cyber-indigo text-white font-bold shadow-glow-primary border border-cyber-indigo'
+                    : 'bg-surface-container-low/80 text-text-secondary hover:text-text-primary hover:bg-surface-container border border-border-glass'
+                }`}
+              >
+                {cat} ({count})
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="relative w-full lg:w-72 shrink-0">
+          <Search className="w-3.5 h-3.5 text-text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search repos, stack, domain..."
+            aria-label="Search projects"
+            className="w-full pl-9 pr-8 py-2 rounded-xl bg-surface-container-low/80 border border-border-glass text-text-primary placeholder:text-text-muted font-mono text-xs focus:outline-none focus:border-secondary transition-colors"
+          />
+          {searchQuery && (
             <button
-              key={cat}
-              onClick={() => setSelectedCategory(cat)}
-              className={`px-4 py-2 rounded-xl font-mono text-xs uppercase tracking-wide transition-all ${
-                isActive
-                  ? 'bg-cyber-indigo text-white font-bold shadow-glow-primary border border-cyber-indigo'
-                  : 'bg-surface-container-low/80 text-text-secondary hover:text-text-primary hover:bg-surface-container border border-border-glass'
-              }`}
+              onClick={() => setSearchQuery('')}
+              aria-label="Clear search"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-text-muted hover:text-text-primary p-0.5"
             >
-              {cat} ({count})
+              <X className="w-3.5 h-3.5" />
             </button>
-          );
-        })}
+          )}
+        </div>
       </div>
 
       {/* ASYMMETRIC BENTO PROJECT GRID */}
+      {filteredProjects.length === 0 ? (
+        <div className="p-10 rounded-2xl bg-surface-container-low/60 border border-border-glass text-center space-y-2">
+          <p className="font-mono text-sm text-text-secondary">
+            No matching projects found for "{searchQuery}" in {selectedCategory}.
+          </p>
+          <button
+            onClick={() => {
+              setSelectedCategory('All');
+              setSearchQuery('');
+            }}
+            className="font-mono text-xs text-secondary hover:underline"
+          >
+            [ Reset Filters ]
+          </button>
+        </div>
+      ) : (
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredProjects.map((project) => (
           <article
@@ -159,6 +219,7 @@ export const ProjectsSection: React.FC = () => {
           </article>
         ))}
       </div>
+      )}
 
       {/* Architecture Deep Dive Modal */}
       <ProjectModal
