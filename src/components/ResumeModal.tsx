@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { portfolioData } from '../data/portfolioData';
-import { X, Printer, Download, Mail, Phone, MapPin, CheckCircle2 } from 'lucide-react';
+import { X, Printer, Mail, Phone, MapPin } from 'lucide-react';
 
 interface ResumeModalProps {
   isOpen: boolean;
@@ -8,6 +8,15 @@ interface ResumeModalProps {
 }
 
 export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const handlePrint = () => {
@@ -15,9 +24,15 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-fadeIn">
-      <div 
-        className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl bg-surface-raised border border-border-glass-hover shadow-2xl p-6 sm:p-10 space-y-8"
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Curriculum Vitae"
+      onClick={onClose}
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-fadeIn"
+    >
+      <div
+        className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl bg-surface-raised border border-border-glass-hover luxury-card p-6 sm:p-10 space-y-8"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Actions */}

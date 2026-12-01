@@ -45,14 +45,14 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerminal }) => {
             {onOpenTerminal ? (
               <button
                 onClick={onOpenTerminal}
-                className="px-4 py-2 rounded-lg bg-surface-container-low text-secondary hover:bg-surface-container hover:text-white border border-border-glass font-mono text-xs transition-colors"
+                className="px-4 py-2 rounded-lg bg-surface-container-low text-secondary hover:bg-surface-container hover:text-text-primary border border-border-glass hover:border-secondary/40 font-mono text-xs transition-colors cursor-pointer"
               >
                 [ TERMINAL_PING ]
               </button>
             ) : (
               <a
                 href={`mailto:${portfolioData.personal.email}`}
-                className="px-4 py-2 rounded-lg bg-surface-container-low text-secondary hover:bg-surface-container hover:text-white border border-border-glass font-mono text-xs transition-colors"
+                className="px-4 py-2 rounded-lg bg-surface-container-low text-secondary hover:bg-surface-container hover:text-text-primary border border-border-glass hover:border-secondary/40 font-mono text-xs transition-colors"
               >
                 [ TERMINAL_PING ]
               </a>

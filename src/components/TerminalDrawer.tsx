@@ -36,8 +36,13 @@ export const TerminalDrawer: React.FC<TerminalDrawerProps> = ({ isOpen, onClose 
   useEffect(() => {
     if (isOpen) {
       setTimeout(() => inputRef.current?.focus(), 100);
+      const onKeyDown = (e: KeyboardEvent) => {
+        if (e.key === 'Escape') onClose();
+      };
+      window.addEventListener('keydown', onKeyDown);
+      return () => window.removeEventListener('keydown', onKeyDown);
     }
-  }, [isOpen]);
+  }, [isOpen, onClose]);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -156,27 +161,33 @@ export const TerminalDrawer: React.FC<TerminalDrawerProps> = ({ isOpen, onClose 
   };
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-50 p-2 sm:p-4 max-w-4xl mx-auto animate-slideUp">
-      <div className="rounded-2xl bg-surface-raised/95 border border-border-glass-hover shadow-2xl backdrop-blur-2xl overflow-hidden flex flex-col h-[400px]">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Interactive Developer Terminal"
+      className="fixed inset-x-0 bottom-0 z-50 p-2 sm:p-4 max-w-4xl mx-auto animate-slideUp"
+    >
+      <div className="rounded-2xl bg-surface-raised/95 border border-border-glass-hover luxury-card backdrop-blur-2xl overflow-hidden flex flex-col h-[400px]">
         {/* Top bar */}
         <div className="px-4 py-2.5 bg-surface-container-high/90 border-b border-border-glass flex items-center justify-between">
           <div className="flex items-center gap-2">
             <TerminalIcon className="w-4 h-4 text-secondary" />
-            <span className="font-mono text-xs text-secondary font-bold uppercase tracking-wider">
-              TELEMETRY_SHELL // GUNASAI_CLI
+            <span className="font-mono text-xs text-champagne font-bold uppercase tracking-wider">
+              TELEMETRY_SHELL // GUNASEKHAR_CLI
             </span>
           </div>
 
           <div className="flex items-center gap-2">
             <button
               onClick={() => setHistory([])}
-              className="text-[11px] font-mono text-text-muted hover:text-text-primary px-2 py-0.5 rounded"
+              className="text-[11px] font-mono text-text-muted hover:text-text-primary px-2 py-0.5 rounded cursor-pointer"
             >
               clear
             </button>
             <button
               onClick={onClose}
-              className="p-1 rounded text-text-muted hover:text-text-primary"
+              aria-label="Close terminal"
+              className="p-1 rounded text-text-muted hover:text-text-primary cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>

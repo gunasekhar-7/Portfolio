@@ -21,22 +21,22 @@ export const TimelineSection: React.FC = () => {
       {/* LUMINOUS TIMELINE SPINE */}
       <div className="relative pl-6 sm:pl-10 space-y-12">
         {/* Vertical glowing laser spine */}
-        <div className="absolute top-3 bottom-3 left-[11px] sm:left-[19px] w-[2px] bg-gradient-to-b from-secondary via-cyber-indigo to-surface-container-highest shadow-[0_0_8px_rgba(56,189,248,0.3)]"></div>
+        <div className="absolute top-3 bottom-3 left-[11px] sm:left-[19px] w-[2px] bg-gradient-to-b from-secondary via-primary-container to-surface-container-highest shadow-[0_0_8px_rgba(103,212,255,0.28)]"></div>
 
         {portfolioData.timeline.map((item) => (
           <div key={item.id} className="relative group">
             {/* Concentric Ring Node Marker */}
             <div className="absolute -left-[30px] sm:-left-[38px] top-2 flex items-center justify-center">
-              <div className="w-6 h-6 rounded-full bg-surface-base border border-secondary/40 flex items-center justify-center ring-4 ring-secondary/20 group-hover:ring-secondary/40 transition-all">
-                <span className="w-2.5 h-2.5 rounded-full bg-secondary group-hover:scale-125 transition-transform"></span>
+              <div className="w-6 h-6 rounded-full bg-surface-base border border-secondary/40 flex items-center justify-center ring-4 ring-secondary/15 group-hover:ring-champagne/30 transition-[box-shadow,border-color] duration-200">
+                <span className="w-2.5 h-2.5 rounded-full bg-secondary group-hover:bg-champagne group-hover:scale-125 transition-[transform,background-color] duration-200"></span>
               </div>
             </div>
 
             {/* Content Card */}
-            <div className="p-6 sm:p-8 rounded-2xl bg-surface-container-low/75 hover:bg-surface-container/90 border border-border-glass hover:border-border-glass-hover backdrop-blur-xl shadow-xl transition-all duration-300">
+            <div className="p-6 sm:p-8 rounded-2xl bg-surface-container-low/80 hover:bg-surface-container/95 border border-border-glass hover:border-border-glass-hover backdrop-blur-xl luxury-card transition-[background-color,border-color,box-shadow] duration-300">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                 <div>
-                  <span className="font-mono text-[11px] text-secondary uppercase font-semibold tracking-wider">
+                  <span className="font-mono text-[11px] text-champagne uppercase font-semibold tracking-wider">
                     {item.type}
                   </span>
                   <h3 className="font-display text-xl sm:text-2xl text-text-primary font-bold mt-0.5">
@@ -47,7 +47,7 @@ export const TimelineSection: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-high border border-border-glass text-primary font-mono text-xs self-start sm:self-auto">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-high border border-border-glass text-primary font-mono text-xs tabular-nums self-start sm:self-auto">
                   <Calendar className="w-3.5 h-3.5 text-secondary" />
                   <span>{item.period}</span>
                 </div>

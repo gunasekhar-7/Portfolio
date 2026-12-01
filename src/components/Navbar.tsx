@@ -42,43 +42,43 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal }) => {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 inset-x-0 z-50 transition-[background-color,border-color,box-shadow] duration-300 ${
         scrolled
-          ? 'bg-surface/85 backdrop-blur-xl border-b border-border-glass shadow-lg shadow-black/20'
-          : 'bg-surface/60 backdrop-blur-md border-b border-transparent'
+          ? 'bg-surface-base/85 backdrop-blur-2xl border-b border-border-glass shadow-luxury'
+          : 'bg-surface-base/55 backdrop-blur-md border-b border-transparent'
       }`}
     >
       <div className="h-20 max-w-7xl mx-auto px-gutter flex items-center justify-between gap-space-md">
         {/* Brand Logo & Telemetry */}
         <a href="#about" className="flex items-center gap-space-md group">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyber-indigo via-secondary-container to-secondary flex items-center justify-center font-mono font-bold text-surface-base text-lg shadow-glow-primary transition-transform group-hover:scale-105">
+          <div className="w-10 h-10 rounded-xl bg-surface-container-high border border-champagne/30 flex items-center justify-center font-display font-bold text-text-primary text-base shadow-glass transition-transform duration-200 group-hover:scale-105 group-hover:border-secondary/50">
             GD
           </div>
           <div className="flex flex-col">
             <div className="flex items-center gap-space-xs">
-              <span className="font-mono text-xs font-bold uppercase tracking-wider text-text-primary group-hover:text-secondary transition-colors">
+              <span className="font-mono text-xs font-semibold uppercase tracking-wider text-text-primary group-hover:text-secondary transition-colors">
                 {portfolioData.personal.monogram}
               </span>
-              <span className="h-2 w-2 rounded-full bg-secondary animate-pulse" />
+              <span className="h-1.5 w-1.5 rounded-full bg-secondary animate-pulse" />
             </div>
-            <span className="font-mono text-[11px] text-secondary uppercase tracking-tight hidden sm:inline-block">
+            <span className="font-mono text-[11px] text-champagne/90 uppercase tracking-tight hidden sm:inline-block">
               {portfolioData.personal.status}
             </span>
           </div>
         </a>
 
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-1 p-1.5 rounded-xl bg-surface-container-low/80 border border-border-glass backdrop-blur-lg">
+        <nav className="hidden lg:flex items-center gap-1 p-1.5 rounded-xl bg-surface-container-low/90 border border-border-glass backdrop-blur-xl shadow-glass">
           {navLinks.map((item) => {
             const isActive = activeSection === item.id;
             return (
               <a
                 key={item.id}
                 href={item.href}
-                className={`px-4 py-2 font-mono text-xs uppercase tracking-wide rounded-lg transition-all ${
+                className={`px-4 py-2 font-mono text-xs uppercase tracking-wide rounded-lg transition-[color,background-color,border-color] duration-200 ${
                   isActive
-                    ? 'bg-cyber-indigo text-white font-semibold shadow-glow-primary'
-                    : 'text-text-secondary hover:text-text-primary hover:bg-surface-container'
+                    ? 'bg-surface-container-highest text-secondary font-semibold border border-secondary/30 shadow-sm'
+                    : 'text-text-secondary hover:text-text-primary hover:bg-surface-container border border-transparent'
                 }`}
               >
                 {item.label}
@@ -88,12 +88,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal }) => {
         </nav>
 
         {/* Actions Cluster */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
           {onOpenTerminal && (
             <button
               onClick={onOpenTerminal}
               title="Open Terminal Console"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-surface-container-high/80 hover:bg-surface-container-highest border border-border-glass text-secondary font-mono text-xs transition-all hover:border-secondary/40"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-surface-container/90 hover:bg-surface-container-high border border-border-glass hover:border-secondary/40 text-secondary font-mono text-xs transition-[border-color,background-color] duration-200 cursor-pointer"
             >
               <Terminal className="w-3.5 h-3.5 text-secondary" />
               <span>TERMINAL</span>
@@ -102,9 +102,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal }) => {
 
           <a
             href="#contact"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-secondary hover:text-text-primary font-mono text-xs transition-all border border-border-glass hover:border-secondary/30"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-surface-container/90 hover:bg-surface-container-high text-text-primary hover:text-champagne font-mono text-xs transition-[color,border-color,background-color] duration-200 border border-border-glass hover:border-champagne/40"
           >
-            <Download className="w-3.5 h-3.5" />
+            <Download className="w-3.5 h-3.5 text-champagne" />
             <span>Resume.pdf</span>
           </a>
 
@@ -113,7 +113,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal }) => {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub Profile"
-            className="w-9 h-9 rounded-lg bg-surface-container-high hover:bg-surface-container-highest border border-border-glass flex items-center justify-center text-text-secondary hover:text-text-primary transition-all"
+            className="w-9 h-9 rounded-xl bg-surface-container/90 hover:bg-surface-container-high border border-border-glass hover:border-secondary/40 flex items-center justify-center text-text-secondary hover:text-text-primary transition-[color,border-color,background-color] duration-200"
           >
             <ArrowUpRight className="w-4 h-4" />
           </a>
@@ -122,7 +122,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal }) => {
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle mobile menu"
-            className="lg:hidden p-2 rounded-lg bg-surface-container-high text-text-primary hover:bg-surface-container-highest border border-border-glass"
+            className="lg:hidden p-2 rounded-xl bg-surface-container-high text-text-primary hover:bg-surface-container-highest border border-border-glass cursor-pointer"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -133,8 +133,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal }) => {
       {mobileMenuOpen && (
         <div className="lg:hidden bg-surface-base/95 backdrop-blur-2xl border-b border-border-glass px-gutter py-5 space-y-3">
           <div className="flex items-center gap-2 pb-3 border-b border-border-glass">
-            <ShieldCheck className="w-4 h-4 text-secondary" />
-            <span className="font-mono text-xs text-secondary">{portfolioData.personal.status}</span>
+            <ShieldCheck className="w-4 h-4 text-champagne" />
+            <span className="font-mono text-xs text-champagne">{portfolioData.personal.status}</span>
           </div>
           <div className="flex flex-col space-y-1">
             {navLinks.map((item) => (
@@ -144,7 +144,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal }) => {
                 onClick={() => setMobileMenuOpen(false)}
                 className={`px-4 py-3 rounded-xl font-mono text-sm uppercase transition-colors ${
                   activeSection === item.id
-                    ? 'bg-cyber-indigo text-white font-bold'
+                    ? 'bg-surface-container-highest text-secondary font-semibold border border-secondary/30'
                     : 'text-text-secondary hover:text-text-primary hover:bg-surface-container'
                 }`}
               >
@@ -156,7 +156,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal }) => {
             <a
               href="#contact"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full text-center py-2.5 rounded-xl bg-gradient-to-r from-cyber-indigo to-cyber-cyan text-white font-mono text-xs uppercase font-bold"
+              className="w-full text-center py-2.5 rounded-xl bg-text-primary text-surface-base font-mono text-xs uppercase font-bold"
             >
               Get in Touch // Connect
             </a>

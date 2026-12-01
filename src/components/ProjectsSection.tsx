@@ -77,9 +77,9 @@ export const ProjectsSection: React.FC = () => {
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 py-2 rounded-xl font-mono text-xs uppercase tracking-wide transition-all ${
+                className={`px-3.5 py-2 rounded-xl font-mono text-xs uppercase tracking-wide transition-[color,background-color,border-color,box-shadow] duration-200 cursor-pointer ${
                   isActive
-                    ? 'bg-cyber-indigo text-white font-bold shadow-glow-primary border border-cyber-indigo'
+                    ? 'bg-text-primary text-surface-base font-bold shadow-glass border border-text-primary'
                     : 'bg-surface-container-low/80 text-text-secondary hover:text-text-primary hover:bg-surface-container border border-border-glass'
                 }`}
               >
@@ -103,7 +103,7 @@ export const ProjectsSection: React.FC = () => {
             <button
               onClick={() => setSearchQuery('')}
               aria-label="Clear search"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-text-muted hover:text-text-primary p-0.5"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-text-muted hover:text-text-primary p-0.5 cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -113,7 +113,7 @@ export const ProjectsSection: React.FC = () => {
 
       {/* ASYMMETRIC BENTO PROJECT GRID */}
       {filteredProjects.length === 0 ? (
-        <div className="p-10 rounded-2xl bg-surface-container-low/60 border border-border-glass text-center space-y-2">
+        <div className="p-10 rounded-2xl bg-surface-container-low/70 border border-border-glass luxury-card text-center space-y-2">
           <p className="font-mono text-sm text-text-secondary">
             No matching projects found for "{searchQuery}" in {selectedCategory}.
           </p>
@@ -122,7 +122,7 @@ export const ProjectsSection: React.FC = () => {
               setSelectedCategory('All');
               setSearchQuery('');
             }}
-            className="font-mono text-xs text-secondary hover:underline"
+            className="font-mono text-xs text-secondary hover:underline cursor-pointer"
           >
             [ Reset Filters ]
           </button>
@@ -132,15 +132,19 @@ export const ProjectsSection: React.FC = () => {
         {filteredProjects.map((project) => (
           <article
             key={project.id}
-            className="flex flex-col justify-between p-6 sm:p-7 rounded-2xl bg-surface-container-low/75 hover:bg-surface-container/90 border border-border-glass hover:border-border-glass-hover backdrop-blur-xl shadow-xl transition-all duration-300 group hover:-translate-y-1.5"
+            className="flex flex-col justify-between p-6 sm:p-7 rounded-2xl bg-surface-container-low/80 hover:bg-surface-container/95 border border-border-glass hover:border-border-glass-hover backdrop-blur-xl luxury-card transition-[transform,background-color,border-color,box-shadow] duration-300 group hover:-translate-y-1"
           >
             <div className="space-y-4">
               {/* Card Meta Header */}
-              <div className="flex items-center justify-between gap-2">
-                <span className="px-3 py-1 rounded-full bg-secondary/10 border border-secondary/20 text-secondary font-mono text-[11px] uppercase font-semibold">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <span className={`px-3 py-1 rounded-full font-mono text-[11px] uppercase font-medium border ${
+                  project.featured
+                    ? 'bg-champagne/10 border-champagne/30 text-champagne'
+                    : 'bg-secondary/10 border-secondary/20 text-secondary'
+                }`}>
                   {project.metricBadge}
                 </span>
-                <span className="font-mono text-[11px] text-text-muted">
+                <span className="font-mono text-[11px] text-text-muted tabular-nums">
                   {project.year} // {project.status}
                 </span>
               </div>
@@ -150,7 +154,7 @@ export const ProjectsSection: React.FC = () => {
                 <h3 className="font-display text-xl sm:text-2xl font-bold text-text-primary group-hover:text-secondary transition-colors leading-snug">
                   {project.title}
                 </h3>
-                <p className="font-mono text-[11px] text-primary/80 mt-1">
+                <p className="font-mono text-[11px] text-primary/90 mt-1">
                   {project.subtitle}
                 </p>
                 <p className="text-sm text-on-surface-variant mt-3 leading-relaxed">
@@ -163,7 +167,7 @@ export const ProjectsSection: React.FC = () => {
                 {project.tags.slice(0, 4).map((tag) => (
                   <span
                     key={tag}
-                    className="px-2.5 py-1 rounded-md bg-surface-container-high border border-border-glass text-secondary font-mono text-xs"
+                    className="px-2.5 py-1 rounded-md bg-surface-container-high/90 border border-border-glass text-text-secondary font-mono text-xs"
                   >
                     {tag}
                   </span>
@@ -177,14 +181,14 @@ export const ProjectsSection: React.FC = () => {
 
               {/* Inline Telemetry Visual */}
               {project.metricProgress && (
-                <div className="p-3.5 rounded-xl bg-surface-container-lowest/80 border border-border-glass mt-3">
-                  <div className="flex justify-between items-center text-xs font-mono text-text-muted mb-1.5">
-                    <span className="uppercase">{project.metricLabel || 'SYSTEM BENCHMARK'}</span>
-                    <span className="text-secondary font-bold">{project.metricScore}</span>
+                <div className="p-3.5 rounded-xl bg-surface-container-lowest/90 border border-border-glass mt-3">
+                  <div className="flex justify-between items-center text-xs font-mono text-text-muted mb-2 gap-2">
+                    <span className="uppercase truncate">{project.metricLabel || 'SYSTEM BENCHMARK'}</span>
+                    <span className="text-secondary font-semibold tabular-nums shrink-0">{project.metricScore}</span>
                   </div>
-                  <div className="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+                  <div className="w-full bg-surface-container-high h-1 rounded-full overflow-hidden">
                     <div
-                      className="bg-gradient-to-r from-cyber-indigo via-secondary to-cyber-cyan h-full rounded-full transition-all duration-500"
+                      className="bg-gradient-to-r from-primary-container to-secondary h-full rounded-full transition-transform duration-500"
                       style={{ width: `${project.metricProgress}%` }}
                     />
                   </div>
@@ -193,10 +197,10 @@ export const ProjectsSection: React.FC = () => {
             </div>
 
             {/* Action Vectors */}
-            <div className="flex items-center justify-between pt-6 mt-6 border-t border-border-glass">
+            <div className="flex items-center justify-between pt-5 mt-6 border-t border-border-glass">
               <button
                 onClick={() => setActiveProject(project)}
-                className="inline-flex items-center gap-1 font-mono text-xs text-secondary hover:text-white font-semibold transition-colors group-hover:translate-x-0.5"
+                className="inline-flex items-center gap-1 font-mono text-xs text-secondary hover:text-text-primary font-semibold transition-colors group-hover:translate-x-0.5 cursor-pointer"
               >
                 <span>[ View Architecture ]</span>
                 <ArrowRight className="w-3.5 h-3.5 ml-0.5" />
@@ -208,7 +212,7 @@ export const ProjectsSection: React.FC = () => {
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-mono text-xs text-text-muted hover:text-text-primary transition-colors"
+                    className="inline-flex items-center gap-1 font-mono text-xs text-text-muted hover:text-champagne transition-colors"
                   >
                     <Code2 className="w-3.5 h-3.5" />
                     <span>[ Repo ]</span>

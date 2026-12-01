@@ -37,11 +37,11 @@ export const SkillsSection: React.FC = () => {
         {portfolioData.skills.map((cat, idx) => (
           <div
             key={idx}
-            className="p-6 sm:p-7 rounded-2xl bg-surface-container-low/80 hover:bg-surface-container/95 border border-border-glass hover:border-border-glass-hover backdrop-blur-xl shadow-lg flex flex-col justify-between transition-all duration-300 group hover:-translate-y-1"
+            className="p-6 sm:p-7 rounded-2xl bg-surface-container-low/80 hover:bg-surface-container/95 border border-border-glass hover:border-border-glass-hover backdrop-blur-xl luxury-card flex flex-col justify-between transition-[transform,background-color,border-color,box-shadow] duration-300 group hover:-translate-y-1"
           >
             <div>
               <div className="flex items-center gap-2.5 mb-5">
-                <div className="p-2 rounded-lg bg-surface-container-high/80 group-hover:bg-surface-container-highest transition-colors">
+                <div className="p-2 rounded-xl bg-surface-container-high/80 border border-border-glass group-hover:border-champagne/30 transition-colors">
                   {getCategoryIcon(cat.icon)}
                 </div>
                 <h3 className="font-display text-lg font-bold text-text-primary">
@@ -53,10 +53,10 @@ export const SkillsSection: React.FC = () => {
                 {cat.skills.map((skill) => (
                   <span
                     key={skill.name}
-                    className={`px-3 py-1.5 rounded-lg font-mono text-xs transition-all ${
+                    className={`px-3 py-1.5 rounded-lg font-mono text-xs transition-colors ${
                       skill.highlight
-                        ? 'bg-secondary/10 border border-secondary/30 text-secondary font-semibold shadow-sm'
-                        : 'bg-surface-container-high border border-border-glass text-text-primary hover:border-border-glass-hover'
+                        ? 'bg-secondary/10 border border-secondary/30 text-secondary font-semibold'
+                        : 'bg-surface-container-high/90 border border-border-glass text-text-primary hover:border-border-glass-hover'
                     }`}
                   >
                     {skill.name}

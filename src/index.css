@@ -2,16 +2,66 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  /* Fonts */
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Obsidian Velvet Surfaces */
+  --surface-base: #07080d;
+  --surface-raised: #0c0e16;
+  --surface: #0a0c13;
+  --surface-dim: #07080d;
+  --surface-bright: #242a3d;
+  --surface-container-lowest: #090b11;
+  --surface-container-low: #0f121b;
+  --surface-container: #141824;
+  --surface-container-high: #1a1f2e;
+  --surface-container-highest: #22283a;
+  --surface-glass: rgba(12, 14, 22, 0.78);
+
+  /* Specular Borders & Ambient Light */
+  --border-glass: rgba(226, 232, 240, 0.08);
+  --border-glass-hover: rgba(103, 212, 255, 0.32);
+  --glow-cyan: rgba(103, 212, 255, 0.14);
+  --glow-sapphire: rgba(79, 125, 243, 0.16);
+
+  /* Typography Ink */
+  --text-primary: #f4f6fb;
+  --text-secondary: #a1adc2;
+  --text-muted: #6f7c94;
+  --on-surface: #e6ebf5;
+  --on-surface-variant: #b7c2d6;
+
+  /* Precision Luxury Accents: Glacier Cyan + Royal Sapphire + Champagne Platinum */
+  --accent-cyan: #67d4ff;
+  --accent-cyan-deep: #0ea5e9;
+  --accent-sapphire: #4f7df3;
+  --accent-sapphire-light: #a6c1ff;
+  --accent-sapphire-deep: #2b4db8;
+  --accent-champagne: #e3c898;
+  --accent-champagne-deep: #b89456;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #0a0a0f;
-    color: #e4e1e9;
+    background-color: var(--surface-base);
+    color: var(--on-surface);
+    overflow-x: clip;
   }
 
   body {
-    background-color: #0a0a0f;
-    overflow-x: hidden;
+    background-color: var(--surface-base);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  /* Crisp accessible focus ring */
+  :is(a, button, input, textarea, select, [tabindex]):focus-visible {
+    outline: 2px solid var(--accent-cyan);
+    outline-offset: 2px;
   }
 
   /* Custom subtle scrollbar */
@@ -21,23 +71,45 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #0a0a0f;
+    background: var(--surface-base);
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #2a292f;
+    background: var(--surface-container-highest);
     border-radius: 9999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #38bdf8;
+    background: var(--accent-cyan);
   }
+}
+
+/* Subtle architectural grid backdrop */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(226, 232, 240, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 232, 240, 0.028) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Luxury specular card sheen */
+.luxury-card {
+  box-shadow:
+    0 20px 50px -15px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+}
+
+.luxury-card:hover {
+  box-shadow:
+    0 24px 60px -15px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(103, 212, 255, 0.16),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
 }
 
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: scale(0.98);
+    transform: scale(0.985);
   }
   to {
     opacity: 1;
@@ -66,12 +138,24 @@
 
 /* Glassmorphism utility helpers */
 .glass-panel {
-  background: rgba(13, 14, 21, 0.72);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-glass);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
 }
 
 .glass-panel:hover {
-  border-color: rgba(56, 189, 248, 0.35);
+  border-color: var(--border-glass-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

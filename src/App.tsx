@@ -17,12 +17,13 @@ export const App: React.FC = () => {
 
   return (
     <div className="relative min-h-screen bg-surface-base text-on-surface selection:bg-secondary/20 selection:text-secondary">
-      {/* AMBIENT VOLUMETRIC BACKDROPS */}
+      {/* AMBIENT VOLUMETRIC BACKDROPS & ARCHITECTURAL GRID */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden -z-10">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1100px] h-[550px] bg-gradient-to-b from-glow-violet/30 via-glow-cyan/15 to-transparent blur-[140px]"></div>
-        <div className="absolute top-[900px] -left-48 w-96 h-96 bg-secondary/10 blur-[130px]"></div>
-        <div className="absolute top-[1800px] -right-48 w-96 h-96 bg-cyber-indigo/15 blur-[140px]"></div>
-        <div className="absolute top-[2800px] left-1/4 w-80 h-80 bg-cyber-cyan/10 blur-[130px]"></div>
+        <div className="absolute inset-0 bg-architectural-grid [mask-image:radial-gradient(ellipse_80%_60%_at_50%_0%,#000_55%,transparent_100%)] opacity-80" />
+        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[1000px] h-[520px] bg-gradient-to-b from-primary-container/20 via-secondary/10 to-transparent blur-[140px]" />
+        <div className="absolute top-[1100px] -left-56 w-[420px] h-[420px] bg-secondary/[0.06] blur-[150px]" />
+        <div className="absolute top-[2200px] -right-56 w-[420px] h-[420px] bg-primary-container/[0.08] blur-[150px]" />
+        <div className="absolute bottom-0 left-1/3 w-[500px] h-[300px] bg-champagne/[0.04] blur-[150px]" />
       </div>
 
       {/* Navigation Header */}

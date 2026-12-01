@@ -23,17 +23,17 @@ export const MetricsStrip: React.FC = () => {
         {portfolioData.heroMetrics.map((item) => (
           <div
             key={item.id}
-            className="p-6 rounded-2xl bg-surface-container-low/95 border border-border-glass backdrop-blur-xl shadow-xl hover:bg-surface-container transition-all duration-300 group hover:-translate-y-1 hover:border-border-glass-hover"
+            className="p-6 rounded-2xl bg-surface-container-low/95 border border-border-glass backdrop-blur-xl luxury-card hover:bg-surface-container transition-[transform,background-color,border-color,box-shadow] duration-300 group hover:-translate-y-1 hover:border-border-glass-hover"
           >
-            <div className="flex items-center justify-between mb-2">
+            <div className="flex items-center justify-between mb-3">
               <span className="font-mono text-[11px] text-text-muted uppercase tracking-wider">
                 {item.label}
               </span>
-              <div className="p-2 rounded-lg bg-surface-container-high/60 group-hover:bg-surface-container-highest transition-colors">
+              <div className="p-2 rounded-xl bg-surface-container-high/70 border border-border-glass group-hover:border-champagne/30 transition-colors">
                 {getIcon(item.icon)}
               </div>
             </div>
-            <div className="font-display text-4xl leading-tight text-text-primary font-extrabold group-hover:text-secondary transition-colors">
+            <div className="font-display text-3xl sm:text-4xl leading-tight text-text-primary font-bold tabular-nums group-hover:text-secondary transition-colors">
               {item.value}
             </div>
             <p className="text-xs text-on-surface-variant mt-2 font-medium">

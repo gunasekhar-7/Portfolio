@@ -21,15 +21,15 @@ export const CertificationsSection: React.FC = () => {
         {portfolioData.certifications.map((cert) => (
           <div
             key={cert.id}
-            className="p-6 sm:p-7 rounded-2xl bg-surface-container-low/75 hover:bg-surface-container/90 border border-border-glass hover:border-border-glass-hover backdrop-blur-xl shadow-lg flex items-start gap-4 transition-all duration-300 group hover:-translate-y-1"
+            className="p-6 sm:p-7 rounded-2xl bg-surface-container-low/80 hover:bg-surface-container/95 border border-border-glass hover:border-border-glass-hover backdrop-blur-xl luxury-card flex items-start gap-4 transition-[transform,background-color,border-color,box-shadow] duration-300 group hover:-translate-y-1"
           >
-            <div className="w-12 h-12 rounded-xl bg-secondary/10 border border-secondary/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <div className="w-12 h-12 rounded-xl bg-champagne/10 border border-champagne/25 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
               {getCertIcon(cert.icon)}
             </div>
 
             <div className="space-y-1">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[10px] text-secondary font-bold uppercase tracking-wider">
+                <span className="font-mono text-[10px] text-champagne font-semibold uppercase tracking-wider">
                   {cert.badge}
                 </span>
               </div>

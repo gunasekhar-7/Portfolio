@@ -34,19 +34,19 @@ export const ThreeScene: React.FC<ThreeSceneProps> = ({ className = 'w-full h-[5
     container.innerHTML = '';
     container.appendChild(renderer.domElement);
 
-    // Lighting
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+    // Lighting — Obsidian Sapphire, Glacier Cyan & Champagne Platinum
+    const ambientLight = new THREE.AmbientLight(0xf4f6fb, 0.75);
     scene.add(ambientLight);
 
-    const pointLight1 = new THREE.PointLight(0x6366f1, 3.0, 50);
+    const pointLight1 = new THREE.PointLight(0x4f7df3, 3.2, 50);
     pointLight1.position.set(5, 5, 5);
     scene.add(pointLight1);
 
-    const pointLight2 = new THREE.PointLight(0x38bdf8, 3.0, 50);
+    const pointLight2 = new THREE.PointLight(0x67d4ff, 3.0, 50);
     pointLight2.position.set(-5, -4, 4);
     scene.add(pointLight2);
 
-    const pointLight3 = new THREE.PointLight(0xa855f7, 2.0, 40);
+    const pointLight3 = new THREE.PointLight(0xe3c898, 1.8, 40);
     pointLight3.position.set(0, 4, -3);
     scene.add(pointLight3);
 
@@ -54,41 +54,41 @@ export const ThreeScene: React.FC<ThreeSceneProps> = ({ className = 'w-full h-[5
     const group = new THREE.Group();
     scene.add(group);
 
-    // 1. Central Core: Geometric faceted icosahedron with glowing wireframe
+    // 1. Central Core: Geometric faceted icosahedron with refined metallic wireframe
     const coreGeo = new THREE.IcosahedronGeometry(1.6, 2);
     const coreMat = new THREE.MeshPhongMaterial({
-      color: 0x181828,
-      emissive: 0x241b4b,
+      color: 0x141824,
+      emissive: 0x162447,
       wireframe: true,
       transparent: true,
-      opacity: 0.85,
-      shininess: 90
+      opacity: 0.82,
+      shininess: 110
     });
     const coreMesh = new THREE.Mesh(coreGeo, coreMat);
     group.add(coreMesh);
 
     // Inner solid glow
-    const innerGeo = new THREE.IcosahedronGeometry(1.1, 1);
+    const innerGeo = new THREE.IcosahedronGeometry(1.08, 1);
     const innerMat = new THREE.MeshPhongMaterial({
-      color: 0x4f46e5,
-      emissive: 0x312e81,
+      color: 0x2b4db8,
+      emissive: 0x14224a,
       wireframe: false,
       transparent: true,
-      opacity: 0.65,
-      shininess: 100
+      opacity: 0.72,
+      shininess: 120
     });
     const innerMesh = new THREE.Mesh(innerGeo, innerMat);
     group.add(innerMesh);
 
-    // 2. Orbital Rings
-    const ringGeo1 = new THREE.TorusGeometry(2.3, 0.025, 16, 120);
-    const ringMat1 = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.75 });
+    // 2. Orbital Rings (Glacier Cyan + Champagne Hairline)
+    const ringGeo1 = new THREE.TorusGeometry(2.3, 0.02, 16, 140);
+    const ringMat1 = new THREE.MeshBasicMaterial({ color: 0x67d4ff, transparent: true, opacity: 0.68 });
     const ring1 = new THREE.Mesh(ringGeo1, ringMat1);
     ring1.rotation.x = Math.PI / 3;
     group.add(ring1);
 
-    const ringGeo2 = new THREE.TorusGeometry(2.6, 0.02, 16, 120);
-    const ringMat2 = new THREE.MeshBasicMaterial({ color: 0x818cf8, transparent: true, opacity: 0.55 });
+    const ringGeo2 = new THREE.TorusGeometry(2.62, 0.015, 16, 140);
+    const ringMat2 = new THREE.MeshBasicMaterial({ color: 0xe3c898, transparent: true, opacity: 0.42 });
     const ring2 = new THREE.Mesh(ringGeo2, ringMat2);
     ring2.rotation.y = Math.PI / 4;
     ring2.rotation.x = Math.PI / 6;
@@ -108,10 +108,10 @@ export const ThreeScene: React.FC<ThreeSceneProps> = ({ className = 'w-full h-[5
     const pGeo = new THREE.BufferGeometry();
     pGeo.setAttribute('position', new THREE.BufferAttribute(pCoords, 3));
     const pMat = new THREE.PointsMaterial({
-      color: 0xa5b4fc,
-      size: 0.045,
+      color: 0xa6c1ff,
+      size: 0.04,
       transparent: true,
-      opacity: 0.85
+      opacity: 0.78
     });
     const particles = new THREE.Points(pGeo, pMat);
     group.add(particles);
@@ -155,24 +155,30 @@ export const ThreeScene: React.FC<ThreeSceneProps> = ({ className = 'w-full h-[5
     resizeObserver.observe(container);
     window.addEventListener('resize', handleResize);
 
+    const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
     // Animation Loop
-    let reqId: number;
+    let reqId = 0;
     const clock = new THREE.Clock();
 
     const animate = () => {
+      if (prefersReducedMotion) {
+        renderer.render(scene, camera);
+        return;
+      }
       reqId = requestAnimationFrame(animate);
       const elapsedTime = clock.getElapsedTime();
 
       targetX += (mouseX - targetX) * 0.05;
       targetY += (mouseY - targetY) * 0.05;
 
-      group.rotation.y = elapsedTime * 0.35 + targetX * 0.8 + scrollProgress * Math.PI * 2;
-      group.rotation.x = Math.sin(elapsedTime * 0.25) * 0.2 + targetY * 0.6;
+      group.rotation.y = elapsedTime * 0.3 + targetX * 0.75 + scrollProgress * Math.PI * 2;
+      group.rotation.x = Math.sin(elapsedTime * 0.22) * 0.18 + targetY * 0.55;
 
-      ring1.rotation.z = elapsedTime * 0.4;
-      ring2.rotation.z = -elapsedTime * 0.3;
+      ring1.rotation.z = elapsedTime * 0.35;
+      ring2.rotation.z = -elapsedTime * 0.25;
 
-      const pulse = 1 + Math.sin(elapsedTime * 2.0) * 0.06;
+      const pulse = 1 + Math.sin(elapsedTime * 1.8) * 0.05;
       innerMesh.scale.set(pulse, pulse, pulse);
 
       renderer.render(scene, camera);
