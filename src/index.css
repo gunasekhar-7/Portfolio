@@ -159,3 +159,35 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  :root {
+    --surface-base: #ffffff;
+    --surface-raised: #ffffff;
+    --surface-container-low: #f8fafc;
+    --surface-container: #f1f5f9;
+    --border-glass: #cbd5e1;
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+    --on-surface: #0f172a;
+    --on-surface-variant: #334155;
+    --accent-cyan: #0369a1;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .cv-print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    background: #ffffff !important;
+  }
+}

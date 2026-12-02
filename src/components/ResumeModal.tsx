@@ -29,10 +29,10 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
       aria-modal="true"
       aria-label="Curriculum Vitae"
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-fadeIn"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-fadeIn print:static print:inset-auto print:block print:bg-white print:p-0 print:backdrop-blur-none"
     >
       <div
-        className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl bg-surface-raised border border-border-glass-hover luxury-card p-6 sm:p-10 space-y-8"
+        className="cv-print-sheet relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl bg-surface-raised border border-border-glass-hover luxury-card p-6 sm:p-10 space-y-8 print:max-w-none print:max-h-none print:overflow-visible print:rounded-none print:border-0 print:p-0 print:space-y-5"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Actions */}
@@ -47,7 +47,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
           <div className="flex items-center gap-3">
             <button
               onClick={handlePrint}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest border border-border-glass text-xs font-mono text-text-primary transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest border border-border-glass text-xs font-mono text-text-primary transition-colors cursor-pointer"
             >
               <Printer className="w-3.5 h-3.5 text-secondary" />
               <span>Print / Save PDF</span>
@@ -55,7 +55,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
             <button
               onClick={onClose}
               aria-label="Close modal"
-              className="p-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest border border-border-glass text-text-secondary hover:text-text-primary transition-colors"
+              className="p-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest border border-border-glass text-text-secondary hover:text-text-primary transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>

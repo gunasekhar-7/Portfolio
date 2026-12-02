@@ -104,7 +104,7 @@ export const portfolioData: PortfolioData = {
     email: "gunasai2635@gmail.com",
     phone: "+91-7093609126",
     github: "https://github.com/gunasekhar-7",
-    linkedin: "https://linkedin.com",
+    linkedin: "https://www.linkedin.com/in/gunasekhardonkana/",
     resumePdfUrl: "#resume"
   },
 
@@ -331,7 +331,7 @@ export const portfolioData: PortfolioData = {
       tags: ["PyTorch", "Drain3", "FastAPI", "LSTM", "Anomaly Detection", "PostgreSQL", "Prometheus"],
       githubUrl: "https://github.com/gunasekhar-7/Infrastructure-Log-Anomaly-Detection",
       caseStudyAvailable: true,
-      featured: true
+      featured: false
     },
     {
       id: "sri-tirumala-pos",
@@ -357,7 +357,7 @@ export const portfolioData: PortfolioData = {
       tags: ["Node.js", "TypeScript", "SQLite WAL", "Docker", "Vitest", "OpenTelemetry"],
       githubUrl: "https://github.com/gunasekhar-7/SriTrimulaDryFruits",
       caseStudyAvailable: true,
-      featured: true
+      featured: false
     },
     {
       id: "talentlens-job-matching",
@@ -383,7 +383,7 @@ export const portfolioData: PortfolioData = {
       tags: ["FastAPI", "FAISS", "Sentence-Transformers", "PII Redaction", "PostgreSQL", "Streamlit"],
       githubUrl: "https://github.com/gunasekhar-7/Resume-to-Job-Matching-System",
       caseStudyAvailable: true,
-      featured: true
+      featured: false
     },
     {
       id: "multimodal-financial-copilot",
@@ -409,7 +409,7 @@ export const portfolioData: PortfolioData = {
       tags: ["Python 3.12", "FastAPI", "Multi-Agent", "XBRL", "SQLite FTS5", "Redis"],
       githubUrl: "https://github.com/gunasekhar-7/Multimodal-Financial-Filing-Research-Copilot-2",
       caseStudyAvailable: true,
-      featured: true
+      featured: false
     },
     {
       id: "voice-mcp-assistant",
@@ -433,7 +433,7 @@ export const portfolioData: PortfolioData = {
       architecture: "Python • LiveKit Agents • Model Context Protocol (MCP) • FastAPI • WebRTC • Whisper",
       tags: ["Python", "FastAPI", "MCP", "LiveKit Agents", "Voice AI", "LLM APIs"],
       caseStudyAvailable: true,
-      featured: true
+      featured: false
     },
     {
       id: "llm-red-teaming-suite",

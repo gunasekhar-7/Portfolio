@@ -1,7 +1,10 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { portfolioData } from '../data/portfolioData';
-import { ThreeScene } from './ThreeScene';
 import { ArrowDown, Download, Terminal, Cpu, Sparkles } from 'lucide-react';
+
+const ThreeScene = lazy(() =>
+  import('./ThreeScene').then((mod) => ({ default: mod.ThreeScene }))
+);
 
 interface HeroProps {
   onOpenTerminal?: () => void;
@@ -87,9 +90,22 @@ export const Hero: React.FC<HeroProps> = ({ onOpenTerminal, onOpenResumeModal })
         <div className="absolute -top-12 left-1/4 w-96 h-96 bg-primary-container/12 rounded-full blur-[110px] pointer-events-none" />
         <div className="absolute -bottom-12 right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-[110px] pointer-events-none" />
 
-        {/* 3D Scene Viewport */}
+        {/* 3D Scene Viewport (Lazy-Loaded) */}
         <div className="w-full h-[420px] sm:h-[520px] bg-transparent mx-auto relative z-10">
-          <ThreeScene className="w-full h-full" />
+          <Suspense
+            fallback={
+              <div className="w-full h-full flex items-center justify-center">
+                <div className="flex flex-col items-center gap-3 text-center">
+                  <div className="w-16 h-16 rounded-full border border-secondary/30 border-t-secondary animate-spin" />
+                  <span className="font-mono text-xs text-text-muted uppercase tracking-wider">
+                    Initializing 3D Neural Core...
+                  </span>
+                </div>
+              </div>
+            }
+          >
+            <ThreeScene className="w-full h-full" />
+          </Suspense>
         </div>
 
         {/* OVERLAID ARCHITECTURAL METADATA HUD */}

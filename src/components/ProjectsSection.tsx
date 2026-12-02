@@ -4,13 +4,13 @@ import { ProjectModal } from './ProjectModal';
 import { Code2, ArrowRight, Filter, Search, X } from 'lucide-react';
 
 export const ProjectsSection: React.FC = () => {
-  const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [selectedCategory, setSelectedCategory] = useState<string>('Featured');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [activeProject, setActiveProject] = useState<Project | null>(null);
 
   const categories = [
-    'All',
     'Featured',
+    'All',
     'AI & ML',
     'Autonomous Agents',
     'Enterprise Systems',
@@ -94,8 +94,14 @@ export const ProjectsSection: React.FC = () => {
           <input
             type="text"
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search repos, stack, domain..."
+            onChange={(e) => {
+              const val = e.target.value;
+              setSearchQuery(val);
+              if (val.trim() && selectedCategory === 'Featured') {
+                setSelectedCategory('All');
+              }
+            }}
+            placeholder="Search all 31 repos, stack..."
             aria-label="Search projects"
             className="w-full pl-9 pr-8 py-2 rounded-xl bg-surface-container-low/80 border border-border-glass text-text-primary placeholder:text-text-muted font-mono text-xs focus:outline-none focus:border-secondary transition-colors"
           />
@@ -223,6 +229,18 @@ export const ProjectsSection: React.FC = () => {
           </article>
         ))}
       </div>
+      )}
+
+      {selectedCategory === 'Featured' && (
+        <div className="mt-10 flex justify-center">
+          <button
+            onClick={() => setSelectedCategory('All')}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-surface-container/90 hover:bg-surface-container-high border border-border-glass hover:border-secondary/40 text-secondary font-mono text-xs uppercase tracking-wider luxury-card transition-[border-color,background-color] duration-200 cursor-pointer"
+          >
+            <span>Explore All {portfolioData.projects.length} Repositories</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
       )}
 
       {/* Architecture Deep Dive Modal */}

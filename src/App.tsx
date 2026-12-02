@@ -18,7 +18,7 @@ export const App: React.FC = () => {
   return (
     <div className="relative min-h-screen bg-surface-base text-on-surface selection:bg-secondary/20 selection:text-secondary">
       {/* AMBIENT VOLUMETRIC BACKDROPS & ARCHITECTURAL GRID */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+      <div className="fixed inset-0 pointer-events-none overflow-hidden -z-10 print:hidden">
         <div className="absolute inset-0 bg-architectural-grid [mask-image:radial-gradient(ellipse_80%_60%_at_50%_0%,#000_55%,transparent_100%)] opacity-80" />
         <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[1000px] h-[520px] bg-gradient-to-b from-primary-container/20 via-secondary/10 to-transparent blur-[140px]" />
         <div className="absolute top-[1100px] -left-56 w-[420px] h-[420px] bg-secondary/[0.06] blur-[150px]" />
@@ -27,10 +27,13 @@ export const App: React.FC = () => {
       </div>
 
       {/* Navigation Header */}
-      <Navbar onOpenTerminal={() => setTerminalOpen(true)} />
+      <Navbar
+        onOpenTerminal={() => setTerminalOpen(true)}
+        onOpenResumeModal={() => setResumeModalOpen(true)}
+      />
 
       {/* Main Page Layout */}
-      <main className="w-full pt-20">
+      <main className="w-full pt-20 print:hidden">
         {/* 1. Hero Stage & 3D Interactive WebGL Viewport */}
         <Hero
           onOpenTerminal={() => setTerminalOpen(true)}
@@ -57,13 +60,17 @@ export const App: React.FC = () => {
       </main>
 
       {/* Telemetry Footer */}
-      <Footer onOpenTerminal={() => setTerminalOpen(true)} />
+      <div className="print:hidden">
+        <Footer onOpenTerminal={() => setTerminalOpen(true)} />
+      </div>
 
       {/* Interactive Developer Terminal Shell */}
-      <TerminalDrawer
-        isOpen={terminalOpen}
-        onClose={() => setTerminalOpen(false)}
-      />
+      <div className="print:hidden">
+        <TerminalDrawer
+          isOpen={terminalOpen}
+          onClose={() => setTerminalOpen(false)}
+        />
+      </div>
 
       {/* Detailed CV Resume Viewer Modal */}
       <ResumeModal

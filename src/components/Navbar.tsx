@@ -4,9 +4,10 @@ import { Terminal, Download, Menu, X, ArrowUpRight, ShieldCheck } from 'lucide-r
 
 interface NavbarProps {
   onOpenTerminal?: () => void;
+  onOpenResumeModal?: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal, onOpenResumeModal }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('about');
   const [scrolled, setScrolled] = useState(false);
@@ -42,7 +43,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal }) => {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-[background-color,border-color,box-shadow] duration-300 ${
+      className={`fixed top-0 inset-x-0 z-50 print:hidden transition-[background-color,border-color,box-shadow] duration-300 ${
         scrolled
           ? 'bg-surface-base/85 backdrop-blur-2xl border-b border-border-glass shadow-luxury'
           : 'bg-surface-base/55 backdrop-blur-md border-b border-transparent'
@@ -100,13 +101,23 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal }) => {
             </button>
           )}
 
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-surface-container/90 hover:bg-surface-container-high text-text-primary hover:text-champagne font-mono text-xs transition-[color,border-color,background-color] duration-200 border border-border-glass hover:border-champagne/40"
-          >
-            <Download className="w-3.5 h-3.5 text-champagne" />
-            <span>Resume.pdf</span>
-          </a>
+          {onOpenResumeModal ? (
+            <button
+              onClick={onOpenResumeModal}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-surface-container/90 hover:bg-surface-container-high text-text-primary hover:text-champagne font-mono text-xs transition-[color,border-color,background-color] duration-200 border border-border-glass hover:border-champagne/40 cursor-pointer"
+            >
+              <Download className="w-3.5 h-3.5 text-champagne" />
+              <span>Resume.pdf</span>
+            </button>
+          ) : (
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-surface-container/90 hover:bg-surface-container-high text-text-primary hover:text-champagne font-mono text-xs transition-[color,border-color,background-color] duration-200 border border-border-glass hover:border-champagne/40"
+            >
+              <Download className="w-3.5 h-3.5 text-champagne" />
+              <span>Resume.pdf</span>
+            </a>
+          )}
 
           <a
             href={portfolioData.personal.github}
